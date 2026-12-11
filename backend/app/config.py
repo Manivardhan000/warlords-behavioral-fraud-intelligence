@@ -69,6 +69,7 @@ class Settings(BaseSettings):
 
     demo_reset_enabled: bool = True
     seed_on_startup: bool = True
+    seed_background: bool = False
     seed: int = 42
 
     @property

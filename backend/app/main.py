@@ -1,4 +1,5 @@
 import logging
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -19,20 +20,29 @@ logger = logging.getLogger("warlords")
 UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
 
+def _seed_demo_data() -> None:
+    db = SessionLocal()
+    try:
+        summary = seed_if_empty(db)
+        if summary:
+            logger.info("Seeded synthetic demo data: %s", summary["assessed"])
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logger.exception("Demo seeding failed")
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
     if settings.seed_on_startup:
-        db = SessionLocal()
-        try:
-            summary = seed_if_empty(db)
-            if summary:
-                logger.info("Seeded synthetic demo data: %s", summary["assessed"])
-        except Exception:  # noqa: BLE001
-            db.rollback()
-            logger.exception("Demo seeding failed")
-        finally:
-            db.close()
+        if settings.seed_background:
+            # Bind the port immediately: on Render's free 0.1-CPU instance the seed
+            # outlasts the port-scan window and the deploy is killed before serving.
+            threading.Thread(target=_seed_demo_data, name="demo-seed", daemon=True).start()
+        else:
+            _seed_demo_data()
     yield
 
 

@@ -252,7 +252,7 @@ Mobile layouts are implemented with responsive Tailwind breakpoints but were not
 
 ## 13. Configuration reference
 
-Backend environment variables (see `backend/.env.example`): `DATABASE_URL`, `JWT_SECRET`, `JWT_ALGORITHM`, `JWT_EXPIRE_MINUTES`, `COOKIE_NAME`, `COOKIE_SECURE`, `COOKIE_SAMESITE`, `COOKIE_DOMAIN`, `FRONTEND_ORIGIN`, `ALLOWED_ORIGINS`, login rate limits, `LLM_PROVIDER`/`LLM_*`, agent timeout/retries, `MODEL_ARTIFACT_PATH`, `SEED_ON_STARTUP`, `DEMO_RESET_ENABLED`, `SEED`.
+Backend environment variables (see `backend/.env.example`): `DATABASE_URL`, `JWT_SECRET`, `JWT_ALGORITHM`, `JWT_EXPIRE_MINUTES`, `COOKIE_NAME`, `COOKIE_SECURE`, `COOKIE_SAMESITE`, `COOKIE_DOMAIN`, `FRONTEND_ORIGIN`, `ALLOWED_ORIGINS`, login rate limits, `LLM_PROVIDER`/`LLM_*`, agent timeout/retries, `MODEL_ARTIFACT_PATH`, `SEED_ON_STARTUP`, `SEED_BACKGROUND`, `DEMO_RESET_ENABLED`, `SEED`.
 
 Frontend environment variables: `BACKEND_URL`, `SESSION_COOKIE_NAME`.
 
