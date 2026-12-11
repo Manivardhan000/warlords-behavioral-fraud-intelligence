@@ -16,7 +16,6 @@ from app.models import (
     ModelVersion,
     RiskAssessment,
     Transaction,
-    User,
 )
 from app.services import llm
 from app.services.ml import artifact_path
@@ -26,15 +25,12 @@ START_TIME = time.time()
 
 
 @router.api_route("/health", methods=["GET", "HEAD"])
-def health(db: Session = Depends(get_db)):
-    db_ok = True
-    try:
-        db.scalar(select(func.count()).select_from(User))
-    except Exception:  # noqa: BLE001
-        db_ok = False
+def health():
+    # Liveness only, no DB access: the deploy health check must not block while
+    # the background seed holds table locks inside its reset transaction.
     return {
-        "status": "ok" if db_ok else "degraded",
-        "database": "ok" if db_ok else "error",
+        "status": "ok",
+        "database": "unchecked",
         "environment": settings.environment,
         "llm_provider_configured": llm.available(),
         "ml_model_available": artifact_path().exists(),
