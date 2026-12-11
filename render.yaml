@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: warlords-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: warlords-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SEED_ON_STARTUP
+        value: "true"
+      - key: DEMO_RESET_ENABLED
+        value: "true"
+      - key: LLM_PROVIDER
+        value: none
+
+databases:
+  - name: warlords-db
+    plan: free
+    databaseName: warlords
+    user: warlords

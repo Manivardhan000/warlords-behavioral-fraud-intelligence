@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg: #050814;
+  --panel: rgba(13, 22, 46, 0.72);
+  --stroke: rgba(148, 163, 184, 0.12);
+}
+
+* {
+  border-color: var(--stroke);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: #e2e8f0;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.3);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/[0.07] bg-white/[0.03] backdrop-blur-xl;
+  }
+  .panel {
+    @apply rounded-2xl border border-white/[0.07] bg-[#0a1124]/80 shadow-panel backdrop-blur-xl;
+  }
+  .panel-hover {
+    @apply transition-all duration-300 hover:border-white/[0.12] hover:bg-[#0d162e]/90;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-sky-100 to-sky-400 bg-clip-text text-transparent;
+  }
+  .grid-bg {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .radial-fade {
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 100%);
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500;
+  }
+  .kbd {
+    @apply rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-400;
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-white/[0.09] bg-[#070c1c]/80 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/50 focus:ring-2 focus:ring-sky-400/15;
+  }
+  .table-shell {
+    @apply w-full text-left text-sm;
+  }
+  .table-shell thead th {
+    @apply border-b border-white/[0.06] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500;
+  }
+  .table-shell tbody td {
+    @apply border-b border-white/[0.04] px-4 py-3.5 align-middle;
+  }
+  .table-shell tbody tr {
+    @apply transition-colors hover:bg-white/[0.025];
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-white/[0.06];
+  }
+  .noise::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+}
+
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls button {
+  background: #0d162e;
+  border-color: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+}
+.react-flow__controls button:hover {
+  background: #142044;
+}
