@@ -33,24 +33,16 @@ def _seed_demo_data() -> None:
         db.close()
 
 
-def _bootstrap_demo_data() -> None:
-    # Render free tier kills deploys that do not bind within its port-scan window.
-    # Schema creation + seeding run here so uvicorn can listen immediately.
-    try:
-        Base.metadata.create_all(bind=engine)
-    except Exception:  # noqa: BLE001
-        logger.exception("Schema creation failed")
-        return
-    _seed_demo_data()
-
-
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    if settings.seed_on_startup and settings.seed_background:
-        threading.Thread(target=_bootstrap_demo_data, name="demo-seed", daemon=True).start()
-    else:
-        Base.metadata.create_all(bind=engine)
-        if settings.seed_on_startup:
+    # Schema creation is cheap and idempotent; do it before serving requests so
+    # the seed thread never races API traffic. Seeding itself stays in a thread:
+    # on Render's free 0.1-CPU instance it would outlast the port-scan window.
+    Base.metadata.create_all(bind=engine)
+    if settings.seed_on_startup:
+        if settings.seed_background:
+            threading.Thread(target=_seed_demo_data, name="demo-seed", daemon=True).start()
+        else:
             _seed_demo_data()
     yield
 

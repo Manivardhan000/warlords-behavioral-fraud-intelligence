@@ -284,7 +284,18 @@ def reset_and_seed(db: Session) -> dict:
     Base.metadata.drop_all(bind=db.get_bind())
     Base.metadata.create_all(bind=db.get_bind())
     db.expire_all()
+    return _populate(db)
 
+
+def seed_fresh(db: Session) -> dict:
+    # Startup path: never drop tables. Create what is missing, then populate.
+    from app.db import Base
+
+    Base.metadata.create_all(bind=db.get_bind())
+    return _populate(db)
+
+
+def _populate(db: Session) -> dict:
     rng = random.Random(settings.seed)
     now = datetime.now(timezone.utc).replace(microsecond=0)
 
@@ -391,13 +402,19 @@ def reset_and_seed(db: Session) -> dict:
             "ip": base_ip,
         }
 
+    # Commit after identity data so logins work while history is still seeding.
+    db.commit()
+
     total_history = 0
     for key, bundle in customers.items():
         total_history += _seed_history(db, bundle, rng, now)
+        # Commit per customer: keeps transactions short so API queries never
+        # queue behind one long write on a slow instance.
+        db.commit()
 
-    db.flush()
     triggers = _seed_scenarios(db, customers, rng, now)
     db.flush()
+    db.commit()
 
     _seed_historical_cases(db, customers, rng, now, employee)
     db.flush()
@@ -956,4 +973,4 @@ def seed_if_empty(db: Session) -> dict | None:
     existing = db.scalar(select(User).limit(1))
     if existing is not None:
         return None
-    return reset_and_seed(db)
+    return seed_fresh(db)
