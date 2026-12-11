@@ -33,15 +33,24 @@ def _seed_demo_data() -> None:
         db.close()
 
 
+def _bootstrap_demo_data() -> None:
+    # Render free tier kills deploys that do not bind within its port-scan window.
+    # Schema creation + seeding run here so uvicorn can listen immediately.
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception:  # noqa: BLE001
+        logger.exception("Schema creation failed")
+        return
+    _seed_demo_data()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    if settings.seed_on_startup:
-        if settings.seed_background:
-            # Bind the port immediately: on Render's free 0.1-CPU instance the seed
-            # outlasts the port-scan window and the deploy is killed before serving.
-            threading.Thread(target=_seed_demo_data, name="demo-seed", daemon=True).start()
-        else:
+    if settings.seed_on_startup and settings.seed_background:
+        threading.Thread(target=_bootstrap_demo_data, name="demo-seed", daemon=True).start()
+    else:
+        Base.metadata.create_all(bind=engine)
+        if settings.seed_on_startup:
             _seed_demo_data()
     yield
 
@@ -93,7 +102,7 @@ app.include_router(ai.router)
 app.include_router(monitoring.router)
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     return {
         "name": "WARLORDS — Behavioral Fraud Intelligence",

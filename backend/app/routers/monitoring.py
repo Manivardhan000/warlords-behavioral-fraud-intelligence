@@ -25,7 +25,7 @@ router = APIRouter(prefix="/api", tags=["monitoring"])
 START_TIME = time.time()
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health(db: Session = Depends(get_db)):
     db_ok = True
     try:
