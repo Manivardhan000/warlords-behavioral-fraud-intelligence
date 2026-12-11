@@ -24,9 +24,9 @@ services:
       - key: COOKIE_SAMESITE
         value: none
       - key: ALLOWED_ORIGINS
-        sync: false
+        value: https://warlords-behavioral-fraud-intellige.vercel.app
       - key: FRONTEND_ORIGIN
-        sync: false
+        value: https://warlords-behavioral-fraud-intellige.vercel.app
       - key: SEED_ON_STARTUP
         value: "true"
       - key: SEED_BACKGROUND
