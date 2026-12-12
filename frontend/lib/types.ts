@@ -1,4 +1,4 @@
-export type Portal = "admin" | "employee" | "customer";
+export type Portal = "admin" | "employee" | "manager" | "customer";
 
 export interface Me {
   id: number;
@@ -342,6 +342,71 @@ export interface CustomerInsights {
   };
   last_30_days: { transactions: number; reviewed: number; unusual: number; spent: number };
   tips: string[];
+}
+
+export interface WhyFlaggedReason {
+  code: string | null;
+  title: string;
+  detail: string;
+  severity: string;
+  contribution: number;
+}
+
+export interface WhyFlagged {
+  headline: string;
+  summary: string;
+  risk_score: number | null;
+  classification: string | null;
+  reasons: WhyFlaggedReason[];
+}
+
+export interface EscalationMeta {
+  reason: string | null;
+  escalated_by: string | null;
+  escalated_by_role: string | null;
+  escalated_at: string | null;
+}
+
+export interface ManagerQueueItem extends Omit<FraudCase, "assignee"> {
+  transaction: Transaction;
+  escalation: EscalationMeta;
+  assignee?: { id: number; name: string } | null;
+}
+
+export interface ManagerOverview {
+  pending_escalations: number;
+  investigating: number;
+  decided_today: number;
+  held_value: number;
+  my_investigations: number;
+  notifications: ManagerQueueItem[];
+}
+
+export interface ManagerNotifications {
+  count: number;
+  items: ManagerQueueItem[];
+}
+
+export interface ManagerCaseDetail {
+  case: FraudCase;
+  assignee: { id: number; name: string } | null;
+  customer: { id: number; customer_ref: string; name: string; city: string; segment: string };
+  assessment: Assessment | null;
+  why_flagged: WhyFlagged;
+  escalation: EscalationMeta;
+  notes: CaseDetail["notes"];
+  verifications: CaseDetail["verifications"];
+  agents: AgentExecution[];
+  investigation: Record<string, unknown>;
+  decision: Record<string, unknown>;
+}
+
+export interface ManagerDecisionResponse {
+  ok: boolean;
+  decision: string;
+  case: FraudCase;
+  transaction_status: string;
+  customer_facing_reason: string | null;
 }
 
 export interface ReportsSummary {

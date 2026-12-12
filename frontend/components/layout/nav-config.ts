@@ -36,6 +36,10 @@ export const navConfig: Record<Portal, NavItem[]> = {
     { href: "/employee/customers", label: "Customers", icon: UsersRound },
     { href: "/employee/reports", label: "Reports", icon: FileBarChart },
   ],
+  manager: [
+    { href: "/manager", label: "Overview", icon: LayoutDashboard },
+    { href: "/manager/escalations", label: "Escalations", icon: BellRing },
+  ],
   customer: [
     { href: "/customer", label: "Overview", icon: LayoutDashboard },
     { href: "/customer/transfer", label: "Send money", icon: Send },

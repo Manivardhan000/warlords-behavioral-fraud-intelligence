@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import settings
 from app.db import Base, SessionLocal, engine
-from app.routers import admin, ai, auth, customer, employee, monitoring, risk
+from app.routers import admin, ai, auth, customer, employee, manager, monitoring, risk
 from app.services.seed import seed_if_empty
 
 logging.basicConfig(
@@ -88,6 +88,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 app.include_router(auth.router)
 app.include_router(admin.router)
 app.include_router(employee.router)
+app.include_router(manager.router)
 app.include_router(customer.router)
 app.include_router(risk.router)
 app.include_router(ai.router)

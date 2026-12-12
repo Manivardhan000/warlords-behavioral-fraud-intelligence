@@ -64,4 +64,5 @@ def client_ip(request: Request) -> str:
 
 admin_only = require_roles("admin")
 employee_only = require_roles("employee")
+manager_only = require_roles("manager")
 staff_only = require_roles("employee", "admin")

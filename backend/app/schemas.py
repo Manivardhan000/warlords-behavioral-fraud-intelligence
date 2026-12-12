@@ -10,7 +10,7 @@ FEATURE_KEYS = {"frequency", "amount", "count", "cumulative", "beneficiary", "ti
 class LoginRequest(BaseModel):
     username: str = Field(min_length=3, max_length=64)
     password: str = Field(min_length=1, max_length=128)
-    portal: Literal["admin", "employee", "customer"] | None = None
+    portal: Literal["admin", "employee", "manager", "customer"] | None = None
 
 
 class NewBeneficiary(BaseModel):
@@ -62,6 +62,11 @@ class CaseReview(BaseModel):
 
 
 class CaseEscalate(BaseModel):
+    reason: str = Field(min_length=3, max_length=1000)
+
+
+class ManagerDecision(BaseModel):
+    decision: Literal["accept", "decline", "investigate"]
     reason: str = Field(min_length=3, max_length=1000)
 
 

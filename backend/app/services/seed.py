@@ -33,8 +33,16 @@ def _ref(prefix: str) -> str:
 ROLES = [
     ("admin", "Platform administrator", ["users.manage", "policies.manage", "audit.read", "system.monitor"]),
     ("employee", "Fraud operations analyst", ["transactions.review", "cases.manage", "ai.investigate"]),
+    (
+        "manager",
+        "Fraud escalation manager",
+        ["cases.review", "escalations.decide", "ai.investigate"],
+    ),
     ("customer", "Retail banking customer", ["self.read", "transfers.create"]),
 ]
+
+MANAGER_USERNAME = "manager01"
+MANAGER_PASSWORD = "Manage@123"
 
 CUSTOMERS = [
     {
@@ -327,7 +335,14 @@ def _populate(db: Session) -> dict:
         email="sneha.pillai@warlords.bank",
         role_id=roles["employee"].id,
     )
-    db.add_all([admin, employee, employee2])
+    manager = User(
+        username=MANAGER_USERNAME,
+        password_hash=_hash_pw(MANAGER_PASSWORD),
+        full_name="Kavita Rao",
+        email="kavita.rao@warlords.bank",
+        role_id=roles["manager"].id,
+    )
+    db.add_all([admin, employee, employee2, manager])
     db.flush()
 
     policy = RiskPolicyVersion(
@@ -969,8 +984,37 @@ def _seed_historical_cases(
     )
 
 
+def ensure_manager_account(db: Session) -> None:
+    """Backfill the manager role/account on databases seeded before this portal existed."""
+    role = db.scalar(select(Role).where(Role.name == "manager"))
+    user = db.scalar(select(User).where(User.username == MANAGER_USERNAME))
+    if role is not None and user is not None:
+        return
+    if role is None:
+        role = Role(
+            name="manager",
+            description="Fraud escalation manager",
+            permissions=["cases.review", "escalations.decide", "ai.investigate"],
+        )
+        db.add(role)
+        db.flush()
+    if user is None:
+        db.add(
+            User(
+                username=MANAGER_USERNAME,
+                password_hash=_hash_pw(MANAGER_PASSWORD),
+                full_name="Kavita Rao",
+                email="kavita.rao@warlords.bank",
+                role_id=role.id,
+            )
+        )
+    db.commit()
+
+
 def seed_if_empty(db: Session) -> dict | None:
     existing = db.scalar(select(User).limit(1))
-    if existing is not None:
-        return None
-    return seed_fresh(db)
+    summary = None
+    if existing is None:
+        summary = seed_fresh(db)
+    ensure_manager_account(db)
+    return summary

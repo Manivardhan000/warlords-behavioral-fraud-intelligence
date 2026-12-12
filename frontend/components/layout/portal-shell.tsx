@@ -27,6 +27,13 @@ const portalAccent: Record<Portal, { text: string; dot: string; active: string; 
     ring: "ring-sky-400/20",
     glow: "bg-sky-500/10",
   },
+  manager: {
+    text: "text-amber-300",
+    dot: "bg-amber-400",
+    active: "border-amber-400/25 bg-amber-400/[0.09] text-amber-100",
+    ring: "ring-amber-400/20",
+    glow: "bg-amber-500/10",
+  },
   customer: {
     text: "text-emerald-300",
     dot: "bg-emerald-400",
@@ -213,10 +220,21 @@ export function PortalShell({
               </span>
               Pipeline live
             </div>
-            <button className="relative rounded-xl border border-white/[0.08] bg-white/[0.02] p-2 text-slate-400 transition hover:text-slate-200" aria-label="Notifications">
-              <Bell className="h-4 w-4" />
-              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-sky-400" />
-            </button>
+            {portal === "manager" ? (
+              <Link
+                href="/manager/escalations"
+                className="relative rounded-xl border border-white/[0.08] bg-white/[0.02] p-2 text-amber-300/80 transition hover:text-amber-200"
+                aria-label="Escalation notifications"
+              >
+                <Bell className="h-4 w-4" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-400" />
+              </Link>
+            ) : (
+              <button className="relative rounded-xl border border-white/[0.08] bg-white/[0.02] p-2 text-slate-400 transition hover:text-slate-200" aria-label="Notifications">
+                <Bell className="h-4 w-4" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-sky-400" />
+              </button>
+            )}
             <div className="relative">
               <button
                 onClick={() => setMenuOpen((v) => !v)}

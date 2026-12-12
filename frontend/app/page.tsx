@@ -95,6 +95,15 @@ const portals = [
     demo: "employee01 / Bank@123",
   },
   {
+    href: "/login/manager",
+    label: "Escalation Desk",
+    icon: Scale,
+    title: "Manager decisions",
+    desc: "Receive analyst escalations, see why a transfer was flagged in plain words and decide.",
+    accent: "amber",
+    demo: "manager01 / Manage@123",
+  },
+  {
     href: "/login/customer",
     label: "Customer",
     icon: Users,
@@ -443,16 +452,16 @@ export default function LandingPage() {
 
         <section id="portals" className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8">
           <div className="text-center">
-            <span className="label text-sky-400/80">Three purpose-built experiences</span>
+            <span className="label text-amber-400/80">Four purpose-built experiences</span>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              One platform. Three points of view.
+              One platform. Four points of view.
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
               Strict role separation: the customer never sees investigation internals; analysts never
               manage policy; admins oversee everything.
             </p>
           </div>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 lg:grid-cols-2 xl:grid-cols-4">
             {portals.map((portal) => (
               <Link
                 key={portal.href}
@@ -461,6 +470,7 @@ export default function LandingPage() {
                   "panel panel-hover group relative overflow-hidden p-6",
                   portal.accent === "violet" && "hover:border-violet-400/25",
                   portal.accent === "sky" && "hover:border-sky-400/25",
+                  portal.accent === "amber" && "hover:border-amber-400/25",
                   portal.accent === "emerald" && "hover:border-emerald-400/25",
                 )}
               >
@@ -469,6 +479,7 @@ export default function LandingPage() {
                     "pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full blur-3xl transition-opacity group-hover:opacity-100",
                     portal.accent === "violet" && "bg-violet-500/15",
                     portal.accent === "sky" && "bg-sky-500/15",
+                    portal.accent === "amber" && "bg-amber-500/15",
                     portal.accent === "emerald" && "bg-emerald-500/15",
                   )}
                 />
@@ -478,6 +489,7 @@ export default function LandingPage() {
                       "flex h-11 w-11 items-center justify-center rounded-2xl border",
                       portal.accent === "violet" && "border-violet-400/25 bg-violet-400/[0.08] text-violet-300",
                       portal.accent === "sky" && "border-sky-400/25 bg-sky-400/[0.08] text-sky-300",
+                      portal.accent === "amber" && "border-amber-400/25 bg-amber-400/[0.08] text-amber-300",
                       portal.accent === "emerald" && "border-emerald-400/25 bg-emerald-400/[0.08] text-emerald-300",
                     )}
                   >

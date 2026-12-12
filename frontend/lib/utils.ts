@@ -72,6 +72,7 @@ export const statusTone: Record<string, string> = {
   in_review: "text-violet-300 border-violet-400/25 bg-violet-400/10",
   awaiting_customer: "text-amber-300 border-amber-400/25 bg-amber-400/10",
   escalated: "text-rose-300 border-rose-400/25 bg-rose-400/10",
+  under_review: "text-violet-300 border-violet-400/25 bg-violet-400/10",
   resolved: "text-emerald-300 border-emerald-400/25 bg-emerald-400/10",
   requested: "text-amber-300 border-amber-400/25 bg-amber-400/10",
   failed: "text-rose-300 border-rose-400/25 bg-rose-400/10",

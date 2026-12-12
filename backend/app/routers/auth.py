@@ -19,7 +19,12 @@ from app.serializers import user_out
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
-PORTAL_ROLE = {"admin": "admin", "employee": "employee", "customer": "customer"}
+PORTAL_ROLE = {
+    "admin": "admin",
+    "employee": "employee",
+    "manager": "manager",
+    "customer": "customer",
+}
 
 
 @router.post("/login")

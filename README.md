@@ -8,12 +8,13 @@ Synthetic-data banking fraud intelligence POC built for **Virtusa Jatayu Season 
 
 ## 1. Overview
 
-WARLORDS scores every outgoing bank transfer against the customer's own behavioural history, explains the score, links related entities, runs five cooperating agents, and gives fraud analysts a full investigation workspace. Three portals serve different roles:
+WARLORDS scores every outgoing bank transfer against the customer's own behavioural history, explains the score, links related entities, runs five cooperating agents, and gives fraud analysts a full investigation workspace. Four portals serve different roles:
 
 | Portal | Audience | What it provides |
 | --- | --- | --- |
 | `/admin` | Platform administrators | Users and roles, active risk policy, audit trail, AI/model/system status, guarded demo reset |
 | `/employee` | Bank fraud analysts | Fraud dashboard, transaction workspace, case queue, assignment, notes, verification, allow/reject/escalate, customer 360, reports and CSV export |
+| `/manager` | Fraud escalation managers | Escalation inbox and notifications, plain-language "why this was flagged", accept (block) / decline (release) / investigate decisions with audited rationale |
 | `/customer` | Retail customers | Balances, simulated transfers, activity with status, security alerts, verification responses, private behavioural insights |
 
 The UI is a dark, premium console built with Next.js 14, React, TypeScript, Tailwind, Framer Motion, Recharts, React Flow and Lucide. The backend is FastAPI + SQLAlchemy with JWT HttpOnly cookie sessions, RBAC, audit logging and structured errors.
@@ -37,8 +38,8 @@ Key design choices:
 
 ```
 frontend/  Next.js 14 App Router (Vercel-ready, /api/* rewrite proxy)
-   app/(marketing)        landing + three login experiences
-   app/admin|employee|customer
+   app/(marketing)        landing + four login experiences
+   app/admin|employee|manager|customer
    components/            design system, charts, network graph, agent pipeline
    middleware.ts          cookie-presence redirect for portal routes
 backend/   FastAPI service
@@ -132,6 +133,7 @@ All routes are under `/api`. Authentication is cookie-based; customer routes sco
 | Auth | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` |
 | Admin | `GET /admin/overview`, `GET/POST /admin/users`, `PATCH /admin/users/{id}`, `GET /admin/audit`, `GET/PUT /admin/risk-policies`, `POST /admin/demo/reset` |
 | Employee | `GET /employee/overview`, `GET /employee/transactions[/{id}]`, `GET/POST /employee/cases`, `GET /employee/cases/{id}`, `POST /employee/cases/{id}/assign|notes|review|escalate|request-verification`, `GET /employee/customers[/{id}]`, `GET /employee/reports/summary`, `GET /employee/reports/export` |
+| Manager | `GET /manager/overview`, `GET /manager/notifications`, `GET /manager/escalations[/{id}]`, `POST /manager/escalations/{id}/decision` (`accept`, `decline`, `investigate`) |
 | Customer | `GET /customer/profile|transactions|alerts|verifications|beneficiaries|insights`, `POST /customer/transfers`, `POST /customer/report-unauthorized`, `POST /customer/verifications/respond`, `POST/DELETE /customer/beneficiaries` |
 | Risk/AI | `POST /risk/assess`, `GET /risk/transactions/{id}`, `GET /risk/customers/{id}/profile`, `GET /risk/policy`, `POST /ai/investigate/{id}`, `GET /ai/investigations/{run_id}`, `GET /ai/agents/status` |
 | Ops | `GET /health`, `GET /public/overview`, `GET /metrics` |
@@ -191,6 +193,7 @@ Open http://localhost:3000.
 | Admin | `admin` | `Admin@123` |
 | Employee | `employee01` | `Bank@123` |
 | Employee | `employee02` | `Bank@456` |
+| Manager | `manager01` | `Manage@123` |
 | Customer | `customer01` | `User@123` |
 | Customer | `customer02` | `User@456` |
 | Customer | `customer03` | `User@789` |
@@ -211,7 +214,7 @@ Or, authenticated as admin: `POST /api/admin/demo/reset` with `{"confirm": "RESE
 
 Actually executed in this build:
 
-- `pytest -q` → **43 passed** (auth, RBAC and customer isolation, risk engine, agents, cases, admin).
+- `pytest -q` → **46 passed** (auth, RBAC and customer isolation, risk engine, agents, cases, manager escalation workflow, admin).
 - `npm run typecheck` → passed.
 - `npm run build` → passed, 19 routes compiled.
 - Live browser verification (desktop Chromium automation) across:

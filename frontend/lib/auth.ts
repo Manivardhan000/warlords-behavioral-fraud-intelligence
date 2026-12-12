@@ -19,6 +19,13 @@ export const portalMeta: Record<
     demo: { username: "employee01", password: "Bank@123" },
     accent: "electric",
   },
+  manager: {
+    label: "Escalation Desk",
+    title: "Decide with confidence",
+    blurb: "Review escalations from your analysts, see why each transfer was flagged and act.",
+    demo: { username: "manager01", password: "Manage@123" },
+    accent: "amber",
+  },
   customer: {
     label: "Secure Banking",
     title: "Your money, watched over",
@@ -41,5 +48,8 @@ export async function logout() {
 }
 
 export function homeFor(role: string) {
-  return role === "admin" ? "/admin" : role === "employee" ? "/employee" : "/customer";
+  if (role === "admin") return "/admin";
+  if (role === "employee") return "/employee";
+  if (role === "manager") return "/manager";
+  return "/customer";
 }

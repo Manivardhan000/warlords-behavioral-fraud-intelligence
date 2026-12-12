@@ -39,7 +39,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     }
     if (response.status === 401 && typeof window !== "undefined" && !path.startsWith("/api/auth/login")) {
       const portal = window.location.pathname.split("/")[1];
-      if (["admin", "employee", "customer"].includes(portal)) {
+      if (["admin", "employee", "manager", "customer"].includes(portal)) {
         window.location.href = `/login/${portal}`;
       }
     }

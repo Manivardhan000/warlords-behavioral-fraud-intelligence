@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/admin", "/employee", "/customer"];
+const PROTECTED = ["/admin", "/employee", "/manager", "/customer"];
 const COOKIE = process.env.SESSION_COOKIE_NAME || "warlords_session";
 
 export function middleware(request: NextRequest) {
@@ -16,5 +16,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/employee/:path*", "/customer/:path*"],
+  matcher: ["/admin/:path*", "/employee/:path*", "/manager/:path*", "/customer/:path*"],
 };

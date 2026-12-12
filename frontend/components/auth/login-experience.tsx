@@ -66,6 +66,14 @@ const accents = {
     orb: "bg-emerald-500/15",
     line: "from-emerald-400 to-teal-300",
   },
+  amber: {
+    chip: "border-amber-400/25 bg-amber-400/10 text-amber-200",
+    button: "default" as const,
+    text: "text-amber-300",
+    ring: "focus:border-amber-400/50 focus:ring-amber-400/15",
+    orb: "bg-amber-500/15",
+    line: "from-amber-400 to-orange-300",
+  },
 };
 
 export function LoginExperience({ portal }: { portal: Portal }) {
@@ -197,7 +205,7 @@ export function LoginExperience({ portal }: { portal: Portal }) {
   const portalSwitcher = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600">
       <span>Switch portal:</span>
-      {(["admin", "employee", "customer"] as Portal[])
+      {(["admin", "employee", "manager", "customer"] as Portal[])
         .filter((item) => item !== portal)
         .map((item) => (
           <Link key={item} href={`/login/${item}`} className="capitalize text-slate-400 transition hover:text-slAtE-100 hover:text-slate-100">
@@ -338,7 +346,7 @@ export function LoginExperience({ portal }: { portal: Portal }) {
           </div>
         </div>
       </div>
-    ) : (
+    ) : portal === "employee" ? (
       <div className="relative hidden lg:flex lg:flex-col lg:justify-center">
         <div className="absolute -inset-8 rounded-[40px] bg-gradient-to-br from-sky-500/10 via-transparent to-violet-500/[0.06] blur-2xl" />
         <div className="panel relative overflow-hidden rounded-[28px] p-6">
@@ -390,6 +398,56 @@ export function LoginExperience({ portal }: { portal: Portal }) {
           <div className="mt-4 flex items-center gap-2 text-[10px] text-slate-600">
             <CheckCircle2 className="h-3 w-3 text-emerald-500" />
             Deterministic fallbacks keep monitoring alive
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div className="relative hidden lg:flex lg:flex-col lg:justify-center">
+        <div className="absolute -inset-8 rounded-[40px] bg-gradient-to-br from-amber-500/10 via-transparent to-orange-500/[0.06] blur-2xl" />
+        <div className="panel relative overflow-hidden rounded-[28px] p-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
+              <Scale className="h-4 w-4 text-amber-300" />
+              Escalation desk
+            </div>
+            <span className="flex items-center gap-1.5 rounded-full border border-amber-400/20 bg-amber-400/[0.08] px-2 py-0.5 text-[9px] uppercase tracking-wider text-amber-300">
+              <span className="h-1 w-1 rounded-full bg-amber-400" /> Awaiting you
+            </span>
+          </div>
+          <div className="mt-5 space-y-2.5">
+            {[
+              { ref: "CASE-00929", amount: "₹2,45,000", reason: "New beneficiary · cumulative spike", who: "Rahul Deshmukh · 12m ago" },
+              { ref: "CASE-00917", amount: "₹48,000", reason: "Same-amount burst · shared device", who: "Sneha Pillai · 1h ago" },
+              { ref: "CASE-00904", amount: "₹18,500", reason: "High-risk relationship network", who: "Rahul Deshmukh · 3h ago" },
+            ].map((row) => (
+              <div key={row.ref} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-slate-300">{row.ref}</span>
+                  <span className="font-mono text-[11px] text-amber-200">{row.amount}</span>
+                </div>
+                <div className="mt-1.5 text-[11px] text-slate-500">{row.reason}</div>
+                <div className="mt-1 text-[10px] text-slate-600">Escalated by {row.who}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 rounded-xl border border-white/[0.06] bg-black/20 p-3.5">
+            <div className="text-[10px] uppercase tracking-wider text-slate-600">One decision, three paths</div>
+            <div className="mt-2.5 grid grid-cols-3 gap-2">
+              {[
+                ["Accept", "Block the transfer"],
+                ["Decline", "Release the transfer"],
+                ["Investigate", "Keep it on hold"],
+              ].map(([title, hint]) => (
+                <div key={title} className="rounded-lg border border-amber-400/15 bg-amber-400/[0.05] px-2.5 py-2">
+                  <div className="text-[11px] font-semibold text-amber-200">{title}</div>
+                  <div className="mt-0.5 text-[9px] leading-snug text-slate-500">{hint}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 flex items-center gap-2 text-[10px] text-slate-600">
+            <LockKeyhole className="h-3 w-3" />
+            Every decision writes a case note and an audit record
           </div>
         </div>
       </div>
